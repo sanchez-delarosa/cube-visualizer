@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cube Algorithm Visualizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314161a'/%3E%3Crect x='5' y='5' width='10' height='10' rx='2' fill='%23ffd500'/%3E%3Crect x='17' y='5' width='10' height='10' rx='2' fill='%23d92b2b'/%3E%3Crect x='5' y='17' width='10' height='10' rx='2' fill='%231f5fd6'/%3E%3Crect x='17' y='17' width='10' height='10' rx='2' fill='%231fa84a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <rect width="32" height="32" rx="6" fill="#14161a"/>
+      <rect x="5" y="5" width="10" height="10" rx="2" fill="#ffd500"/>
+      <rect x="17" y="5" width="10" height="10" rx="2" fill="#d92b2b"/>
+      <rect x="5" y="17" width="10" height="10" rx="2" fill="#1f5fd6"/>
+      <rect x="17" y="17" width="10" height="10" rx="2" fill="#1fa84a"/>
+    </svg>
+    <h1>Cube Algorithms</h1>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Algorithm sets"></nav>
+</header>
+
+<main>
+  <aside class="sidebar" id="sidebar" aria-label="Cases"></aside>
+
+  <section class="stage" aria-label="Visualizer">
+    <div class="case-head">
+      <div class="case-diagram" id="caseDiagram"></div>
+      <div class="case-meta">
+        <p class="eyebrow" id="caseGroup"></p>
+        <h2 id="caseName"></h2>
+        <p class="sub" id="caseSub"></p>
+      </div>
+      <div class="case-nav">
+        <button type="button" id="prevCase" class="icon-btn" aria-label="Previous case" title="Previous case (↑)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="nextCase" class="icon-btn" aria-label="Next case" title="Next case (↓)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="viewport" id="viewport">
+      <p class="hint">Drag to rotate · scroll to zoom</p>
+      <div class="view-tools">
+        <label class="toggle"><input type="checkbox" id="maskToggle" checked> Grey out irrelevant stickers</label>
+        <button type="button" id="resetView" class="text-btn">Reset view</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="alg-choices" id="algChoices" role="radiogroup" aria-label="Algorithm"></div>
+      <div class="moves" id="moves" aria-label="Moves"></div>
+      <div class="transport">
+        <div class="buttons">
+          <button type="button" id="toStart" class="icon-btn" aria-label="Back to start" title="Back to start (Home)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14l-10-7z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="stepBack" class="icon-btn" aria-label="Step back" title="Step back (←)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14L7 12z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="play" class="icon-btn primary" aria-label="Play" title="Play / pause (Space)">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="stepForward" class="icon-btn" aria-label="Step forward" title="Step forward (→)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l10-7z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="toEnd" class="icon-btn" aria-label="Jump to end" title="Jump to end (End)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <input type="range" id="scrub" min="0" max="1" value="0" step="1" aria-label="Position in algorithm">
+        <span class="counter" id="counter"></span>
+        <label class="speed">Speed
+          <select id="speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Algorithm checks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; max-width: 70rem; }
+  pre { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  .ok { color: #137333; } .bad { color: #b3261e; }
+</style>
+</head>
+<body>
+<h1>Algorithm checks</h1>
+<p><a href="index.html">Back to the visualizer</a></p>
+<p id="summary">Running…</p>
+<h2>Failures</h2>
+<pre id="failures"></pre>
+<h2>Notes</h2>
+<pre id="notes"></pre>
+<script type="module">
+  import { runChecks } from './js/verify.js';
+  const r = runChecks();
+  window.__checks = r;
+  const s = document.getElementById('summary');
+  s.className = r.ok ? 'ok' : 'bad';
+  s.textContent = `${r.ok ? 'All checks passed' : r.failures.length + ' failure(s)'}: ${r.cases} cases, ${r.algorithms} algorithms ` +
+    `(F2L ${r.counts.f2l}, OLL ${r.counts.oll}, PLL ${r.counts.pll}, 4-look ${r.counts.ll}).`;
+  document.getElementById('failures').textContent = r.failures.join('\n') || 'None';
+  document.getElementById('notes').textContent = r.notes.join('\n') || 'None';
+</script>
+</body>
+</html>
